@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模块九：导弹发射与命中爆炸</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<!-- <a href="index.html" class="back-nav">← 返回首页</a> -->
+<div class="page-header">
+<div class="module-tag">模块九</div>
+<h1>导弹发射与命中爆炸</h1>
+<p>分三阶段掌握导弹飞行、爆炸效果、碰撞检测的完整流程</p>
+</div>
+
+<div class="content-card features-card">
+<div class="section-title">📋 模块概览</div>
+<ul class="feature-list">
+<li><strong>9.1</strong> 创建 Missile 场景，实现自动飞行与 1 秒定时销毁</li>
+<li><strong>9.2</strong> 创建 Explosion 场景，导弹超时后触发爆炸效果</li>
+<li><strong>9.3</strong> 连接碰撞信号，碰到 enemy 组敌人时提前爆炸</li>
+</ul>
+</div>
+
+<div class="module-grid" style="grid-template-columns: repeat(3, 1fr);">
+<a href="module-9-1.html" class="module-card" style="border-top-color: #27ae60;">
+<div class="module-num" style="color: #27ae60;">模块 9.1</div>
+<h2>实现 Missile 导弹飞行</h2>
+<p>创建导弹场景、添加节点、编写飞行脚本、玩家发射、定时销毁。</p>
+<div class="arrow" style="color: #27ae60;">→</div>
+</a>
+<a href="module-9-2.html" class="module-card" style="border-top-color: #e74c3c;">
+<div class="module-num" style="color: #e74c3c;">模块 9.2</div>
+<h2>实现 Explosion 爆炸效果</h2>
+<p>创建爆炸场景、设置爆炸范围、Timer 自动清理、修改 Missile 触发爆炸。</p>
+<div class="arrow" style="color: #e74c3c;">→</div>
+</a>
+<a href="module-9-3.html" class="module-card" style="border-top-color: #8e44ad;">
+<div class="module-num" style="color: #8e44ad;">模块 9.3</div>
+<h2>碰到 enemy 提前爆炸</h2>
+<p>连接 Area2D 碰撞信号、检测 enemy 组、给敌人添加分组、实现命中即爆。</p>
+<div class="arrow" style="color: #8e44ad;">→</div>
+</a>
+</div>
+
+<div class="content-card logic-card">
+<div class="section-title">⚙️ 完整流程图</div>
+<div style="background:#f8f9fa; border-radius:10px; padding:20px; font-family:monospace; line-height:2; white-space:pre-wrap;">
+按下 Z
+↓
+Player.instantiate() Missile
+↓
+Missile 飞行（direction * speed）
+↓
+├─→ 1秒超时 → Timer.timeout → explode()
+│
+└─→ 碰到 enemy → body_entered → explode()
+              ↓
+        生成 Explosion (global_position)
+              ↓
+        Missile.queue_free()
+              ↓
+        Explosion 0.2秒后自动删除
+</div>
+</div>
+
+<div class="teacher-note">
+<div class="section-title">📌 老师注记</div>
+<ul class="feature-list">
+<li><strong>建议教学顺序：</strong>严格按照 9.1 → 9.2 → 9.3 的顺序推进，每个阶段都可独立运行验证。</li>
+<li><strong>9.1 核心检查点：</strong>导弹能飞、1秒后自动消失、按 Z 能发射。</li>
+<li><strong>9.2 核心检查点：</strong>导弹消失的同时出现爆炸、爆炸短暂存在后消失。</li>
+<li><strong>9.3 核心检查点：</strong>导弹碰到敌人立即爆炸、不碰敌人则等 1 秒后自爆。</li>
+<li><strong>常见错误：</strong>导弹加到 Player 子节点导致随动；Group 名称大小写不一致；Timer 未开启 Autostart。</li>
+</ul>
+</div>
+
+<div class="content-card" style="border-left-color: var(--secondary);">
+<div class="section-title">📚 本节核心知识</div>
+<ul class="feature-list">
+<li><strong>Area2D</strong> → 检测碰撞</li>
+<li><strong>Timer</strong> → 定时触发</li>
+<li><strong>Signal</strong> → timeout / body_entered</li>
+<li><strong>Groups</strong> → 分类节点</li>
+<li><strong>is_in_group()</strong> → 判断组</li>
+<li><strong>queue_free()</strong> → 删除对象</li>
+<li><strong>instantiate()</strong> → 动态创建对象</li>
+<li><strong>@export var scene: PackedScene</strong> → 场景引用与动态加载</li>
+</ul>
+</div>
+
+</div>
+<button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+</body>
+</html>
